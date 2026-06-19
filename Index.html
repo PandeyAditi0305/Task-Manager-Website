@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager Website</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <div class="header-container">
+        <h1>Task Manager</h1>
+        <nav>
+          <button
+            id="theme-toggle"
+            class="btn-theme"
+            aria-label="Toggle Dark Mode"
+          >
+            🌙 Dark Mode
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- Task Form Section -->
+      <section class="form-section">
+        <h2>Add New Task</h2>
+        <form id="task-form" novalidate>
+          <div class="form-group">
+            <label for="task-title">Task Title</label>
+            <input
+              type="text"
+              id="task-title"
+              placeholder="Enter task title..."
+              required
+            />
+            <span class="error-msg" id="title-error"
+              >Task title is required.</span
+            >
+          </div>
+          <div class="form-group">
+            <label for="task-desc">Task Description</label>
+            <textarea
+              id="task-desc"
+              rows="3"
+              placeholder="Enter task description..."
+              required
+            ></textarea>
+            <span class="error-msg" id="desc-error"
+              >Task description is required.</span
+            >
+          </div>
+          <button type="submit" class="btn-submit">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Controls & Statistics Section -->
+      <section class="controls-stats-section">
+        <!-- Filters & Search (Bonus Features) -->
+        <div class="search-filter-container">
+          <div class="search-box">
+            <label for="search-input">Search Tasks</label>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search by title or description..."
+            />
+          </div>
+          <div class="filter-box">
+            <label for="filter-select">Filter Status</label>
+            <select id="filter-select">
+              <option value="all">All Tasks</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="statistics-panel">
+          <h3>Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-count" id="stat-total">0</span>
+              <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-count" id="stat-completed">0</span>
+              <span class="stat-label">Completed</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-count" id="stat-pending">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task List Section -->
+      <section class="task-list-section">
+        <h2>Your Tasks</h2>
+        <div id="task-container" class="task-container">
+          <!-- Task Cards will be dynamically injected here via JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Developer Name. All Rights Reserved.</p>
+      <p>Built for Web Applications Assignment.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
